@@ -242,7 +242,7 @@ button:focus-visible, select:focus-visible, input:focus-visible + span, a:focus-
 .theory-selected span { color: var(--muted); }
 .theory-relationships { display: grid; gap: 5px; margin: 0; padding-left: 21px; }
 .theory-relationships li { padding-left: 3px; }
-.audio-status { min-height: 18px; margin: -13px 0 0; color: #9b9daf; text-align: center; font-size: 11px; }
+.audio-status { min-height: 18px; margin: 0; color: #9b9daf; text-align: center; font-size: 11px; }
 .footer { display: flex; justify-content: center; align-items: center; gap: 9px; padding: 20px 0 24px; color: #767a8c; font-size: 11px; }
 .footer-spark { color: #ffbc70; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
@@ -280,7 +280,7 @@ button, .segmented label, summary { scale: var(--press-scale, none); }
   .note-circle-hud { display: none; }
   .controls { align-self: center; padding: 24px; }
   .note-buttons { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-  .audio-status { grid-column: 2; margin-top: -30px; }
+  .audio-status { grid-column: 2; }
   .footer { justify-content: flex-start; padding: 40px 0 40px; border-top: 1px solid var(--line); }
 }
 
