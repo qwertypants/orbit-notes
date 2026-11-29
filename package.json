@@ -9,6 +9,7 @@
     "preview": "vite preview --host 0.0.0.0",
     "check": "tsc --noEmit",
     "test": "vitest run",
+    "test:layout": "node scripts/check-visualization.mjs",
     "test:offline": "node scripts/check-offline.mjs",
     "postbuild": "node scripts/build-offline.mjs"
   },

@@ -97,7 +97,10 @@ export function mountNoteStaff(host: HTMLElement, initialState: ExplorerState, o
     applyActiveNotes()
   }
   update(initialState)
-  const observer = typeof ResizeObserver === 'undefined' ? undefined : new ResizeObserver(fitNotation)
+  let fitFrame = 0
+  const observer = typeof ResizeObserver === 'undefined' ? undefined : new ResizeObserver(() => {
+    if (!fitFrame) fitFrame = requestAnimationFrame(() => { fitFrame = 0; fitNotation() })
+  })
   observer?.observe(host)
   void host.ownerDocument?.fonts.ready.then(fitNotation)
   host.addEventListener('click', handleNoteClick)
@@ -105,6 +108,7 @@ export function mountNoteStaff(host: HTMLElement, initialState: ExplorerState, o
     destroyed = true
     host.removeEventListener('click', handleNoteClick)
     observer?.disconnect()
+    if (fitFrame) cancelAnimationFrame(fitFrame)
     host.replaceChildren()
   } }
 }

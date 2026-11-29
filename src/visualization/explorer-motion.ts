@@ -12,7 +12,7 @@ export function mountExplorerMotion(root: HTMLElement) {
   const lights = new Map<HTMLElement, gsap.core.Tween>()
   const waiting = new Set<HTMLElement>()
   const circleHost = root.querySelector<HTMLElement>('#note-circle')!
-  const circleWrap = root.querySelector<HTMLElement>('.circle-wrap')!
+  const circleWrap = root.querySelector<HTMLElement>('.circle-stage')!
   let disposed = false
   let circleEntranceAllowed = document.documentElement.dataset.orbitBoot === 'pending'
   let sweep: gsap.core.Timeline | undefined

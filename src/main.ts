@@ -59,12 +59,14 @@ app.innerHTML = `
     <section class="explorer" aria-label="Music theory explorer">
       <div class="visualization-row">
         <div class="circle-wrap">
-          <div id="note-circle" class="note-circle" role="img" aria-label="Interactive note circle" aria-describedby="circle-description">
-            <p class="sr-only" id="circle-description"></p>
+          <div class="circle-stage">
+            <div id="note-circle" class="note-circle" role="img" aria-label="Interactive note circle" aria-describedby="circle-description">
+              <p class="sr-only" id="circle-description"></p>
+            </div>
+            <button id="circle-play-button" class="circle-play-button" type="button" aria-label="Play selected notes" title="Play selected notes">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l10-6.5z" /></svg>
+            </button>
           </div>
-          <button id="circle-play-button" class="circle-play-button" type="button" aria-label="Play selected notes" title="Play selected notes">
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l10-6.5z" /></svg>
-          </button>
           <div class="circle-caption"><strong id="circle-selection-title"></strong><span id="circle-selection-details"></span><div id="circle-selection-steps" class="circle-selection-steps" aria-label="Notes, degrees, and gaps in steps"></div><span id="circle-step-detail" role="status" hidden></span></div>
         </div>
         <section class="staff-panel" aria-label="Staff visualization">

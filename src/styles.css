@@ -52,6 +52,7 @@ button:focus-visible, select:focus-visible, input:focus-visible + span, a:focus-
 .explorer { display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; gap: 22px; max-width: 860px; margin: 0 auto; padding-top: 22px; padding-bottom: 20px; }
 .visualization-row { display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; gap: 22px; min-width: 0; }
 .circle-wrap { position: relative; width: min(100%, 510px); margin: 0 auto; }
+.circle-stage { position: relative; width: 100%; margin: 0 auto; }
 .note-circle { width: 100%; aspect-ratio: 1; }
 .note-circle canvas { display: block; width: 100% !important; height: auto !important; cursor: pointer; touch-action: manipulation; }
 .staff-panel { position: relative; min-width: 0; padding: 18px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); }
@@ -272,7 +273,7 @@ button, .segmented label, summary { scale: var(--press-scale, none); }
   .shell { width: min(100% - 56px, 1320px); }
   .topbar { height: 76px; }
   .explorer { grid-template-columns: minmax(0, 1.55fr) minmax(340px, .85fr); gap: 56px; max-width: 1320px; padding-top: 38px; padding-bottom: 56px; }
-  .visualization-row { position: sticky; top: 24px; z-index: 3; align-self: start; }
+  .visualization-row { position: sticky; top: max(24px, env(safe-area-inset-top)); z-index: 3; align-self: start; }
   .circle-wrap { width: min(100%, 420px); }
   .staff-panel { width: min(100%, 480px); justify-self: center; }
   .visualization-row:not(.staff-visible) .circle-wrap { width: min(100%, 560px); }
@@ -293,6 +294,28 @@ button, .segmented label, summary { scale: var(--press-scale, none); }
   .visualization-row { top: 50vh; align-self: center; transform: translateY(-50%); }
   .circle-wrap { width: min(100%, 460px); }
   .visualization-row:not(.staff-visible) .circle-wrap { width: min(100%, 560px); }
+}
+
+/* Keep the ring at its normal size; compact the staff beneath it. */
+@media (min-width: 760px) and (max-width: 1199px), (min-width: 620px) and (max-width: 759px) and (pointer: coarse) {
+  .explorer { padding-bottom: 16px; }
+  .visualization-row { gap: 12px; }
+  .staff-panel { width: min(100%, 280px); padding: 10px; justify-self: center; }
+  .footer { padding-top: 16px; padding-bottom: 16px; }
+}
+
+@media (min-width: 760px) and (max-width: 1199px) and (max-height: 850px), (min-width: 620px) and (max-width: 759px) and (max-height: 850px) and (pointer: coarse) {
+  .topbar { height: 48px; }
+  .explorer { padding-top: 12px; padding-bottom: 16px; }
+  .visualization-row { top: max(16px, env(safe-area-inset-top)); }
+  .visualization-row.staff-visible { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 12px; }
+  .visualization-row.staff-visible .circle-wrap { display: contents; }
+  .visualization-row.staff-visible .circle-stage { grid-column: 1 / -1; grid-row: 1; width: min(100%, 420px); }
+  .visualization-row.staff-visible .minor-key-controls { position: absolute; top: 0; left: 0; max-width: 45%; }
+  .visualization-row.staff-visible .minor-key-controls select { font-size: 11px; }
+  .visualization-row.staff-visible .staff-panel { grid-column: 1; grid-row: 2; padding: 8px; }
+  .visualization-row.staff-visible .circle-caption { grid-column: 2; grid-row: 2; padding: 0; gap: 2px; }
+  .footer { padding-top: 16px; padding-bottom: 16px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
