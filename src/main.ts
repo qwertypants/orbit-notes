@@ -187,6 +187,7 @@ const traditionButtons = document.querySelector<HTMLDivElement>('#tradition-butt
 const traditionPatternButtons = document.querySelector<HTMLDivElement>('#tradition-patterns')!
 const traditionSummary = document.querySelector<HTMLDivElement>('#tradition-summary')!
 const savedPreferences = loadPreferences()
+let circleMinimized = savedPreferences?.circleMinimized ?? false
 let preferencesReady = false
 const theoryPanel = document.querySelector<HTMLDetailsElement>('.theory-panel')!
 let culturalPattern: TraditionPattern | undefined = defaultSelectionForTradition('western-tonal-theory', 0)?.pattern
@@ -411,6 +412,7 @@ function persistPreferences(): void {
     staffVisible: staffToggle.getAttribute('aria-pressed') === 'true',
     pianoVisible: document.querySelector('#piano-toggle')!.getAttribute('aria-pressed') === 'true',
     guitarVisible: document.querySelector('#guitar-toggle')!.getAttribute('aria-pressed') === 'true',
+    circleMinimized,
     theoryOpen: theoryPanel.open,
     theoryTab: document.querySelector('#traditions-tab')!.getAttribute('aria-selected') === 'true' ? 'traditions' : 'theory',
     browsedTraditionId,
@@ -676,6 +678,8 @@ void import('./visualization/note-circle.ts').then(({ mountNoteCircle }) => {
       onNoteToggle: toggleCircleNote,
       onRelativeMinorSelect: selectMinor,
       onPlay: () => playButton.click(),
+      initialMinimized: circleMinimized,
+      onMinimizedChange: (minimized) => { circleMinimized = minimized },
     })
     circleHud.setPlaybackActive(loopingPlayback)
     circleHud.update(explorerState)

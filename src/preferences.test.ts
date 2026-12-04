@@ -10,7 +10,7 @@ function preferences(): Preferences {
   return {
     state: { ...createExplorerState({ topic: 'scales', root: 2, preset: 'minorPentatonic' }), activeNotes: [2, 5, 9] },
     sound: 'piano', playback: 'sequence', pattern: 'bounce', staffVisible: true,
-    pianoVisible: true, guitarVisible: false, theoryOpen: true, theoryTab: 'traditions',
+    pianoVisible: true, guitarVisible: false, circleMinimized: true, theoryOpen: true, theoryTab: 'traditions',
     browsedTraditionId: 'western-tonal-theory',
   }
 }
@@ -25,6 +25,10 @@ describe('browser preferences', () => {
     savePreferences(preferences(), browser)
     expect(loadPreferences(browser)).toEqual(preferences())
     expect(browser.getItem(preferencesKey)).not.toContain('resolved')
+  })
+  it('defaults the circle HUD to expanded for preferences saved before its state was persisted', () => {
+    expect(loadPreferences(storage(saved({ circleMinimized: undefined })))?.circleMinimized).toBe(false)
+    expect(loadPreferences(storage(saved({ circleMinimized: 'true' })))?.circleMinimized).toBe(false)
   })
   it.each([
     { topic: 'fifths', root: 0, minorRoot: 9 },
@@ -50,9 +54,9 @@ describe('browser preferences', () => {
     expect(loadPreferences(storage(raw))).toBeUndefined()
   })
   it('falls back for invalid display/audio options and forces arpeggios to sequence', () => {
-    const loaded = loadPreferences(storage(saved({ sound: 'unknown', pattern: 'unknown', staffVisible: 'true', theoryTab: 'unknown',
+    const loaded = loadPreferences(storage(saved({ sound: 'unknown', pattern: 'unknown', staffVisible: 'true', circleMinimized: 'true', theoryTab: 'unknown',
       selection: { topic: 'arpeggios', root: 0, preset: 'major' }, playback: 'together' })))
-    expect(loaded).toMatchObject({ sound: 'triangle', pattern: 'once', staffVisible: false, theoryTab: 'theory', playback: 'sequence' })
+    expect(loaded).toMatchObject({ sound: 'triangle', pattern: 'once', staffVisible: false, circleMinimized: false, theoryTab: 'theory', playback: 'sequence' })
   })
   it('keeps the app usable when storage reads and writes fail', () => {
     const blocked = { getItem() { throw new Error('denied') }, setItem() { throw new Error('full') } }

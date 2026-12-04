@@ -297,6 +297,32 @@ describe('mountNoteCircleHud', () => {
     expect(toggle.listeners.get('click')?.size).toBe(0)
   })
 
+  it('restores the saved minimized state and reports subsequent changes', () => {
+    const onMinimizedChange = vi.fn()
+    const hud = mountNoteCircleHud({
+      coordinator: fakeCoordinator(),
+      anchor: new FakeElement() as unknown as HTMLElement,
+      initialState: state,
+      initialMinimized: true,
+      onNoteToggle: vi.fn(),
+      onPlay: vi.fn(),
+      onMinimizedChange,
+    })
+    const root = currentHud()
+    const content = root.children[4]
+    const toggle = root.children[5]
+
+    expect(content.hidden).toBe(true)
+    expect(toggle.getAttribute('aria-expanded')).toBe('false')
+    toggle.click()
+    expect(content.hidden).toBe(false)
+    expect(toggle.getAttribute('aria-expanded')).toBe('true')
+    expect(onMinimizedChange).toHaveBeenCalledWith(false)
+    toggle.click()
+    expect(onMinimizedChange).toHaveBeenLastCalledWith(true)
+    hud.destroy()
+  })
+
   it('disconnects resources on destroy', () => {
     const hud = mountNoteCircleHud({ coordinator: fakeCoordinator(), anchor: new FakeElement() as unknown as HTMLElement, initialState: state, onNoteToggle: vi.fn(), onPlay: vi.fn() })
     hud.destroy()

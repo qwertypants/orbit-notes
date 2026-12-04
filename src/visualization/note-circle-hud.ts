@@ -24,6 +24,8 @@ export function mountNoteCircleHud(options: {
   onRelativeMinorSelect?: (root: PitchClass | undefined) => void
   onPlay: () => void
   coordinator: HudCoordinator
+  initialMinimized?: boolean
+  onMinimizedChange?: (minimized: boolean) => void
 }): NoteCircleHud {
   const root = document.createElement('div')
   root.className = 'note-circle-hud floating-hud'
@@ -66,7 +68,7 @@ export function mountNoteCircleHud(options: {
   toggle.type = 'button'
   toggle.className = 'note-circle-hud__toggle'
   toggle.setAttribute('aria-controls', content.id)
-  let minimized = false
+  let minimized = options.initialMinimized === true
   const syncMinimized = () => {
     content.hidden = minimized
     root.classList.toggle('note-circle-hud--minimized', minimized)
@@ -78,7 +80,11 @@ export function mountNoteCircleHud(options: {
       ? '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 12h8m-4-4v8"/></svg>'
       : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17h14"/></svg>'
   }
-  const onToggle = () => { minimized = !minimized; syncMinimized() }
+  const onToggle = () => {
+    minimized = !minimized
+    syncMinimized()
+    options.onMinimizedChange?.(minimized)
+  }
   toggle.addEventListener('click', onToggle)
   syncMinimized()
   root.append(...dragHandles, content, toggle)

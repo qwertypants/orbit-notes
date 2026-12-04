@@ -12,6 +12,7 @@ export type Preferences = {
   staffVisible: boolean
   pianoVisible: boolean
   guitarVisible: boolean
+  circleMinimized: boolean
   theoryOpen: boolean
   theoryTab: 'theory' | 'traditions'
   browsedTraditionId: string | undefined
@@ -68,6 +69,7 @@ export function loadPreferences(storage?: PreferenceStorage): Preferences | unde
       staffVisible: saved.staffVisible === true,
       pianoVisible: saved.pianoVisible === true,
       guitarVisible: saved.guitarVisible === true,
+      circleMinimized: saved.circleMinimized === true,
       theoryOpen: saved.theoryOpen === true,
       theoryTab: saved.theoryTab === 'traditions' ? 'traditions' : 'theory',
       browsedTraditionId: traditionPatterns.find(pattern => pattern.traditionId === saved.browsedTraditionId)?.traditionId,
